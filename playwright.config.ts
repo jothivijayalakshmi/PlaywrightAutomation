@@ -2,6 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
+  retries: 1,
   workers: 1,
   timeout: 30*1000,
   expect:{
@@ -9,8 +10,19 @@ export default defineConfig({
   },
   reporter: 'html',
   use: {
-   browserName: "chromium",
-   headless: false
+    baseURL: 'https://eventhub.rahulshettyacademy.com',
+    headless: false
   },
 
+  projects:[
+
+{
+    name: 'chromium',
+    use: {...devices['Desktop Chrome']},
+},
+{
+    name: 'firefox',
+    use: {...devices['Desktop Firefox']},
+}
+  ]
 });

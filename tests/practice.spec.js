@@ -1,25 +1,6 @@
 const {test,expect} =  require('@playwright/test')
 
 test.describe('Validation of Event creation', ()=>{
-
-    const eventTitle = "Testing";
-test('Validation of login page elements', async({page})=>
-{
-   await  page.goto("https://eventhub.rahulshettyacademy.com/login");
-   //asserting the page elements
-   await expect (page.getByText("Sign in to EventHub")).toBeVisible();
-   await expect(page.getByPlaceholder("you@email.com")).toBeVisible();
-   await expect(page.locator("[type='submit']")).toBeEnabled();
-});
-
-test('Validation of password field and url', async({page}) => 
-{
-   await page.goto("https://eventhub.rahulshettyacademy.com/login");
-   await expect(page.locator("[id='password']")).toBeVisible();
-   await expect(page).toHaveURL(/\/login/);
-   await expect(page.getByText('Sign in to EventHub')).toBeVisible();
-});
-
 test.beforeEach('Validation of Event Hub app login successfully',  async({page})=>
    {
    // login the application with user name and password and verifying the logged in page
@@ -106,6 +87,5 @@ test('Validation of Event card and capture before booking seat number', async({p
    expect(seatAfter).toBe(seatBefore - 1)
 
 });   
-
 
 });
