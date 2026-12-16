@@ -11,18 +11,29 @@ export default defineConfig({
   reporter: 'html',
   use: {
     baseURL: 'https://eventhub.rahulshettyacademy.com',
-    headless: false
+    headless: false,
+    browserName: 'chromium',
+    
+   
   },
 
   projects:[
 
 {
     name: 'chromium',
-    use: {...devices['Desktop Chrome']},
-},
+    use: {
+       browserName: 'chromium',
+       viewport: null,
+       launchOptions: { args: ['--start-maximized'] }
+    },
+  },
 {
     name: 'firefox',
-    use: {...devices['Desktop Firefox']},
+    use: {
+       browserName: 'firefox',
+       viewport: null,
+       launchOptions: { args: ['--start-maximized'] }
 }
+}    
   ]
 });
